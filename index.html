@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #3b0d1f, #000000 70%);
+    overflow-x: hidden;
+}
+
+/* ===== RESPONSIVE TYPO ===== */
+.title-large {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+}
+
+.title-medium {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.text-responsive {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+}
+
+/* ===== STARS ===== */
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: 0.2;}
+    to {opacity: 1;}
+}
+
+/* ===== GLOW ===== */
+.glow {
+    text-shadow: 0 0 10px #ff4da6,
+                 0 0 20px #ff1a8c;
+}
+
+/* ===== HEART ===== */
+.heart {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #ff4da6;
+    transform: rotate(45deg);
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #ff4da6;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before { top:-5px; left:0; }
+.heart::after { left:-5px; top:0; }
+
+@keyframes floatUp {
+    0% {bottom:-20px; opacity:0;}
+    20% {opacity:0.8;}
+    100% {bottom:100%; opacity:0;}
+}
+
+/* ===== CURSOR ===== */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    background-color: #ff4da6;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% {opacity:1;}
+    50% {opacity:0;}
+    100% {opacity:1;}
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- START SCREEN -->
+<div id="startScreen" class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+    <h1 class="title-medium glow mb-8">
+        Ada sesuatu untuk kamu ❤️
+    </h1>
+
+    <button onclick="startLove()" 
+        class="px-6 py-3 md:px-8 md:py-4 rounded-full bg-pink-600 hover:bg-pink-500 transition transform hover:scale-105 shadow-lg shadow-pink-800/40 text-sm md:text-base">
+        Buka 💌
+    </button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" class="hidden">
+
+    <!-- Nama -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+        <h1 class="title-large font-bold glow">
+            NAMA_PACAR ❤️
+        </h1>
+        <p class="mt-4 text-gray-300 text-responsive max-w-xl">
+            Kamu adalah bagian terindah dalam hidupku.
+        </p>
+    </section>
+
+    <!-- Foto -->
+    <section class="py-16 md:py-24 flex flex-col items-center text-center px-6">
+        <img src="foto-kita.jpg" 
+             class="w-64 sm:w-72 md:w-96 max-w-full rounded-2xl shadow-2xl shadow-pink-900/40 object-cover">
+        <p class="mt-6 text-gray-300 text-responsive">Foto favorit kita 🌹</p>
+    </section>
+
+    <!-- Surat -->
+    <section class="py-16 md:py-24 px-6 max-w-3xl mx-auto text-center">
+        <h2 class="title-medium font-semibold glow mb-6">Surat Untukmu 💌</h2>
+        <p id="typingText" class="text-gray-300 leading-relaxed text-responsive inline"></p>
+        <span id="cursor" class="cursor"></span>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-16 md:py-24 px-6 max-w-3xl mx-auto">
+        <h2 class="title-medium font-semibold glow text-center mb-12">
+            Perjalanan Kita 🕰️
+        </h2>
+
+        <div class="space-y-10 border-l-2 border-pink-600 pl-6 text-responsive">
+
+            <div>
+                <h3 class="text-pink-400 font-semibold">Awal Bertemu</h3>
+                <p class="text-gray-300">
+                    Hari dimana semuanya dimulai dan hidupku berubah.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-pink-400 font-semibold">Hari Jadian ❤️</h3>
+                <p class="text-gray-300">
+                    Hari paling membahagiakan karena aku memilikimu.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-pink-400 font-semibold">Hari Ini & Selamanya</h3>
+                <p class="text-gray-300">
+                    Aku ingin terus membuat kenangan bersamamu.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Ending Cinematic -->
+    <section class="min-h-screen flex items-center justify-center text-center px-6 bg-black bg-opacity-80">
+        <div id="cinematicEnding" class="opacity-0 transform translate-y-10 transition duration-[2000ms] ease-out max-w-xl">
+            <h2 class="title-medium font-light text-gray-200 leading-relaxed mb-6">
+                If I had to live this life again,
+                <br>
+                <span class="text-pink-400">I would still choose you.</span>
+            </h2>
+            <p class="text-gray-500 mt-8 text-xs tracking-widest">
+                — Your boyfriend, always ❤️
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const text = `Terima kasih sudah menjadi rumah ternyaman untukku.
+Bersamamu, aku belajar arti sabar, arti mengerti,
+dan arti cinta yang sesungguhnya.
+
+Setiap hari bersamamu adalah hadiah terindah.
+Aku ingin terus berjalan bersamamu,
+hari ini, esok, dan selamanya. ❤️`;
+
+let index = 0;
+let typingStarted = false;
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typingText").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 80);
+    } else {
+        document.getElementById("cursor").style.display = "none";
+    }
+}
+
+const typingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !typingStarted) {
+            typingStarted = true;
+            typeEffect();
+        }
+    });
+}, { threshold: 0.6 });
+
+const endingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            document.getElementById("cinematicEnding")
+                .classList.remove("opacity-0", "translate-y-10");
+        }
+    });
+}, { threshold: 0.6 });
+
+document.addEventListener("DOMContentLoaded", () => {
+    typingObserver.observe(document.querySelector("#typingText"));
+    endingObserver.observe(document.querySelector("#cinematicEnding"));
+});
+
+function startLove() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("mainContent").classList.remove("hidden");
+
+    document.getElementById("bgMusic").play();
+
+    confetti({
+        particleCount: 120,
+        spread: 90,
+        origin: { y: 0.6 }
+    });
+
+    setInterval(createHeart, 500);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 8000);
+}
+
+/* Stars */
+for (let i = 0; i < 80; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
